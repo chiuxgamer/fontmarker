@@ -42,8 +42,12 @@ async function open(file, isExample = false) {
     const skipped = result.unread ? ` ${result.unread} text items could not be read.` : '';
     $('status').textContent = (result.fonts.length ? 'Done.' : 'No fonts found in titles, graphics or captions.') + skipped;
   } catch (e) {
-    if (!isExample) count('read-error');
-    $('status').textContent = `Could not read ${file.name}. ${e.message}`;
+    const isProject = /\.prproj$/i.test(file.name);
+    // Solo se cuenta de qué clase fue el fallo; ni el nombre ni el mensaje salen del equipo.
+    if (!isExample) { count('read-error'); count(isProject ? 'error-project' : 'error-other-file'); }
+    $('status').textContent = isProject
+      ? `Could not read ${file.name}. ${e.message} If it opens fine in Premiere, please report it (see below) without attaching the file.`
+      : `Could not read ${file.name}. Choose the Premiere Pro project file itself, ending in .prproj.`;
   }
 }
 
