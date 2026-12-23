@@ -1,5 +1,5 @@
 import { readProject, toCsv } from './parser.js';
-import { count, counting } from './metrics.js';
+import { count, counting, watchActivity } from './metrics.js';
 const $ = id => document.getElementById(id);
 let result = null, installed = null, fileName = '';
 
@@ -87,3 +87,4 @@ $('interest').addEventListener('click', () => {
   $('thanks').textContent = counting ? 'Counted. Thank you.' : 'Noted on this page only: counting is off in your browser.';
 });
 count('visit');
+watchActivity();
