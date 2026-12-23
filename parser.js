@@ -75,6 +75,8 @@ function textOffsets(view) {
   return out;
 }
 
+const hasTextSignature = b => b.length > 12 && b[8] === 0x44 && b[9] === 0x33 && b[10] === 0x22 && b[11] === 0x11;
+
 // Texto moderno y subtítulos: cadenas precedidas de su longitud; los nombres PostScript no llevan espacios.
 export function fontsInSourceText(bytes) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -168,11 +170,15 @@ export async function readProject(bytes) {
       if (!names.length) unread++;
       for (const n of names) add(n, '', 'caption', null, id);
     }
-    if (o.tag === 'ArbVideoComponentParam' && nameOf(o) === 'Source Text') {
+    if (o.tag === 'ArbVideoComponentParam') {
       const v = find(o, 'StartKeyframeValue');
       if (!data(v)) continue;
+      // Se reconoce por la firma del bloque además del nombre, que podría venir traducido.
+      const bytes = fromBase64(data(v)), named = nameOf(o) === 'Source Text';
+      if (!named && !hasTextSignature(bytes)) continue;
+      const names = fontsInSourceText(bytes);
+      if (!named && !names.length) continue;
       texts++;
-      const names = fontsInSourceText(fromBase64(data(v)));
       if (!names.length) unread++;
       for (const n of names) add(n, '', 'graphic', null, id);
     } else if (o.tag === 'Media') {
