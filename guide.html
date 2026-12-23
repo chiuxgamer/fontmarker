@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Premiere Pro missing font: how to find which clip uses it</title>
+<meta name="description" content="Premiere says a font is missing but not where. Four ways to locate the title, graphic or caption that uses it.">
+<link rel="canonical" href="https://chiuxgamer.github.io/fontmarker/guide.html">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>Premiere Pro says a font is missing. Which clip uses it?</h1>
+  <p class="lead">The warning names the font, not the place. These are four ways to find it, from built-in to external.</p>
+  <h2>1. Look for the warning on the timeline</h2>
+  <p>Graphic clips with a missing font can show a yellow warning icon. This works for a short sequence. It gets slow when a project has dozens of sequences.</p>
+  <h2>2. Replace the font across the project</h2>
+  <p>If you only want the font gone, use <em>Replace Fonts in Project</em>, in the Graphics and Titles menu (Graphics in older versions). It swaps the font without telling you where it was, and users report that it does not always list every missing font.</p>
+  <h2>3. Check Motion Graphics templates</h2>
+  <p>A reply in <a href="https://community.adobe.com/questions-729/fonts-missing-is-there-a-way-to-find-where-the-missing-font-is-in-my-premier-pro-project-1370450" rel="noopener noreferrer">an Adobe community thread</a> says that from version 25.2.3, the info icon of a template in the Graphics Templates panel shows which font it is missing.</p>
+  <h2>4. Read the project file</h2>
+  <p>A <code>.prproj</code> file is compressed XML, so the fonts can be read without opening Premiere. <a href="./">Fontmarker</a> lists each font with the sequence and timecode of every use it can find, in your browser, without uploading the file. It is an early prototype and may miss some text.</p>
+  <p>If what you need is to gather the font files to move a project to another computer, the free script <a href="https://github.com/syamsulrahmat/premiere-collect-used-fonts" rel="noopener noreferrer">premiere-collect-used-fonts</a> is made for that. We have not tested it.</p>
+  <p class="fine">Not affiliated with Adobe. Premiere Pro is an Adobe trademark. <a href="./#privacy">Privacy</a>.</p>
+</main>
+<script type="module" src="guide.js"></script>
+</body>
+</html>

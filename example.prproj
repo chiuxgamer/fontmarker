@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PremiereData Version="3">
+<Media ObjectUID="m0"><Title>Opening title</Title><ImporterPrefs Encoding="base64">AAAAAAAAAAAAAAAAAAAAAENvbXByZXNzAAAAAAAAAAB42vv/z4bBkSGFIZ8hiSGVIZ4hhCGToYQhB8i2Y7BhSAPy0oByeUAxN4ZEhlwgP4ehksEPzAapcQKSSUBeMYMCUDSVoRSIbRj0idCJanowEFdC7Q0CkulAk3KAaoswTENWCZLD5XoAy44qOw==</ImporterPrefs></Media>
+<VideoMediaSource ObjectID="s0"><Media ObjectURef="m0"/></VideoMediaSource>
+<VideoClipTrackItem ObjectID="i0"><Start>1016064000000</Start><Source ObjectRef="s0"/></VideoClipTrackItem>
+<Media ObjectUID="m1"><Title>Lower third - host</Title><ImporterPrefs Encoding="base64">AAAAAAAAAAAAAAAAAAAAAENvbXByZXNzAAAAAAAAAAB42vv/z4bBkSGFIZ8hiSGVIZ4hhCGToYQhB8i2Y7BhSAPy0oByeUAxN4ZEhlwgP4ehksEPzAap8YXKFgN5RUCYCGTbMOgToRPV9GAgroTaGwwkQeqdgHI5QLehm4esFiSHy/0Ad6UrHQ==</ImporterPrefs></Media>
+<VideoMediaSource ObjectID="s1"><Media ObjectURef="m1"/></VideoMediaSource>
+<VideoClipTrackItem ObjectID="i1"><Start>19051200000000</Start><Source ObjectRef="s1"/></VideoClipTrackItem>
+<Media ObjectUID="m2"><Title>Lower third - guest</Title><ImporterPrefs Encoding="base64">AAAAAAAAAAAAAAAAAAAAAENvbXByZXNzAAAAAAAAAAB42vv/z4bBkSGFIZ8hiSGVIZ4hhCGToYQhB8i2Y7BhSAPy0oByeUAxN4ZEhlwgP4ehksEPzAap8YXKFgN5RUCYCGTbMOgToRPV9GAgroTaGwwkQeqdgHI5QLehm4esFiSHy/0Ad6UrHQ==</ImporterPrefs></Media>
+<VideoMediaSource ObjectID="s2"><Media ObjectURef="m2"/></VideoMediaSource>
+<VideoClipTrackItem ObjectID="i2"><Start>79252992000000</Start><Source ObjectRef="s2"/></VideoClipTrackItem>
+<Media ObjectUID="m3"><Title>End card</Title><ImporterPrefs Encoding="base64">AAAAAAAAAAAAAAAAAAAAAENvbXByZXNzAAAAAAAAAAB42vv/z4bBkSGFIZ8hiSGVIZ4hhCGToYQhB8i2Y7BhSAPy0oByeUAxN4ZEhlwgP4ehksEPzAap8QfyUxgUGJwYioBieWB2MJhVDNSvT4QJqLYEA3El1H4noBjIdHRzkNWA5HC5HwD5aio7</ImporterPrefs></Media>
+<VideoMediaSource ObjectID="s3"><Media ObjectURef="m3"/></VideoMediaSource>
+<VideoClipTrackItem ObjectID="i3"><Start>12192768000000</Start><Source ObjectRef="s3"/></VideoClipTrackItem>
+<VideoClipTrack ObjectID="t1"><TrackItem ObjectRef="i0"/><TrackItem ObjectRef="i1"/><TrackItem ObjectRef="i2"/></VideoClipTrack>
+<Sequence ObjectUID="q1"><Name>Episode 12 - master</Name><Track ObjectRef="t1"/></Sequence>
+<VideoClipTrack ObjectID="t2"><TrackItem ObjectRef="i3"/></VideoClipTrack>
+<Sequence ObjectUID="q2"><Name>Teaser vertical</Name><Track ObjectRef="t2"/></Sequence>
+</PremiereData>

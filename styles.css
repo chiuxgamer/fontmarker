@@ -1,0 +1,28 @@
+:root { --bg:#eef0f3; --ink:#191c22; --soft:#4d5564; --line:#c3c8d1; --card:#fff; --mark:#5b2fb8; --bad:#a3231b; --ok:#17663a; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17191e; --ink:#e8eaef; --soft:#a9b0bd; --line:#3a3f4a; --card:#20232a; --mark:#b69cff; --bad:#ff9a90; --ok:#83d6a4; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, sans-serif; }
+main { max-width: 46rem; margin:0 auto; padding: 3rem 1.25rem; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.7rem); line-height:1.1; letter-spacing:-.02em; margin:0 0 .75rem; }
+h2 { font-size:1.1rem; margin:2.25rem 0 .5rem; }
+.lead, .fine, .drop span { color:var(--soft); }
+.fine { font-size:.85rem; margin-top:2.5rem; }
+.drop { display:block; text-align:center; padding:2.25rem 1rem; background:var(--card); border:2px dashed var(--line); cursor:pointer; }
+.drop.over, .drop:focus-within { border-color:var(--mark); }
+.drop strong { display:block; color:var(--mark); font-size:1.15rem; }
+.drop input { position:absolute; opacity:0; width:1px; height:1px; }
+.bar { display:flex; flex-wrap:wrap; gap:.5rem; align-items:baseline; }
+.bar h2 { margin-right:auto; }
+button { font:inherit; padding:.35rem .8rem; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+button:focus-visible { outline:3px solid var(--mark); outline-offset:2px; }
+details { background:var(--card); border-left:4px solid var(--mark); margin:.5rem 0; padding:.6rem .9rem; }
+summary { cursor:pointer; font-weight:600; overflow-wrap:anywhere; }
+summary small { font-weight:400; color:var(--soft); margin-left:.4rem; }
+.missing { color:var(--bad); margin-left:.4rem; } .installed { color:var(--ok); margin-left:.4rem; }
+ul { margin:.5rem 0 0; padding:0; list-style:none; max-height:18rem; overflow:auto; }
+li { display:flex; gap:.9rem; padding:.2rem 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+time { font-variant-numeric: tabular-nums; min-width:5.5rem; color:var(--soft); }
+a { color:var(--mark); }
+.local { font-size:.95rem; }
+button.link { border:0; background:none; padding:0; color:var(--mark); text-decoration:underline; }
+button:disabled { opacity:.6; cursor:default; }

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://chiuxgamer.github.io/fontmarker/">
+<meta property="og:title" content="Fontmarker: find which title uses a font in Premiere Pro">
+<meta property="og:description" content="Drop a .prproj file, get every font with sequence and timecode. Free, and the file stays on your computer.">
+<meta property="og:url" content="https://chiuxgamer.github.io/fontmarker/"><meta property="og:type" content="website">
+<title>Fontmarker: find which title uses a font in Premiere Pro</title>
+<meta name="description" content="Drop a .prproj file and see which titles and sequences use each font. The file never leaves your computer.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>Which title is using that font?</h1>
+  <p class="lead">Drop a Premiere Pro project. You get every font in its titles and captions, with the sequence and timecode where each one appears. The file is read in your browser and is never uploaded.</p>
+
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept=".prproj">
+    <strong>Choose a .prproj file</strong>
+    <span>or drop it here</span>
+  </label>
+  <p class="local"><strong>Your project stays on your computer.</strong> It is read by code running in this page. Nothing from the file is uploaded. <button type="button" id="example" class="link">Try a made-up example</button></p>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="results" hidden>
+    <div class="bar">
+      <h2 id="summary"></h2>
+      <button type="button" id="check" hidden>Check which are installed</button>
+      <button type="button" id="csv">Download CSV</button>
+    </div>
+    <div id="fonts"></div>
+  </section>
+
+  <section>
+    <h2>What it reads, and what it doesn't</h2>
+    <p>Reads Essential Graphics text, caption tracks and legacy titles. Does not read After Effects compositions. This is an early prototype tested on a small number of sample projects, so an empty result does not prove your project has no text. Premiere's own missing-font warnings remain the reference.</p>
+    <p>Stuck on a missing font? Read <a href="guide.html">how to find which clip uses it</a>.</p>
+  </section>
+
+  <section>
+    <h2>Checking many projects at once</h2>
+    <p>The single-project report here is free. A paid version that checks a whole folder of projects is being considered at about US$19, one time. It does not exist yet, nothing can be bought here and there is no waiting list.</p>
+    <p><button type="button" id="interest">I would use a folder version</button> <span id="thanks" role="status"></span></p>
+    <p class="fine">The button adds one anonymous count. To say what you need, <a href="https://github.com/chiuxgamer/fontmarker/issues/1" rel="noopener noreferrer">comment on GitHub</a> (account required, comments are public; do not attach project files).</p>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <p>No cookies, no accounts, no ads. To know whether this is useful, the page adds one to a shared counter when it is opened, when a project is read, when a CSV is downloaded and when the button above is pressed. The requests go to <a href="https://abacus.jasoncameron.dev" rel="noopener noreferrer">abacus.jasoncameron.dev</a>, a free third-party service that publishes no privacy policy; like any web server it can see your IP address. No file name or content is sent. Do Not Track and Global Privacy Control turn counting off, and so does adding <code>?nocount</code> to the address. The page is hosted on GitHub Pages, which logs visitor IP addresses.</p>
+  </section>
+
+  <p class="fine">Not affiliated with Adobe. Premiere Pro is an Adobe trademark. <a href="https://github.com/chiuxgamer/fontmarker" rel="noopener noreferrer">Source code (MIT)</a>.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
